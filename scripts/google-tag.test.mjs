@@ -35,3 +35,15 @@ test("Google tag bootstrap queues events and loads the configured GTM container"
   assert.match(source, /window\.gtag\("js", new Date\(\)\)/);
   assert.match(source, /gtm\.js\?id=GTM-5K375834/);
 });
+
+test("homepage and catalogue send product clicks using the ASIN for aggregation", () => {
+  const homepageSource = readFileSync(join(root, "app.js"), "utf8");
+  const catalogueSource = readFileSync(join(root, "catalog.js"), "utf8");
+
+  assert.match(homepageSource, /cta\.dataset\.productId = product\.asin/);
+  assert.match(catalogueSource, /link\.dataset\.productId = product\.asin/);
+  assert.match(homepageSource, /"amazon_outbound_click"/);
+  assert.match(catalogueSource, /"amazon_outbound_click"/);
+  assert.match(homepageSource, /link_location: ctaLink\.dataset\.linkLocation/);
+  assert.match(catalogueSource, /link_location: ctaLink\.dataset\.linkLocation/);
+});

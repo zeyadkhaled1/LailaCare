@@ -261,6 +261,7 @@ function createCatalogCard(product) {
   link.textContent = "راجعي تفاصيل المنتج على أمازون";
   link.dataset.productId = product.asin;
   link.dataset.productTitle = product.title;
+  link.dataset.linkLocation = "catalog";
 
   article.append(topLine, visual, title, rating, link);
   return article;
@@ -305,7 +306,8 @@ catalogGrid.addEventListener("click", (event) => {
   window.gtag("event", "amazon_outbound_click", {
     product_id: ctaLink.dataset.productId || "",
     product_name: ctaLink.dataset.productTitle || "",
-    link_url: ctaLink.href
+    link_url: ctaLink.href,
+    link_location: ctaLink.dataset.linkLocation || ""
   });
 });
 loadCatalogImages().catch((error) => {

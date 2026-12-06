@@ -215,8 +215,9 @@ function createProductCard(product) {
   cta.href = window.LailaCareLinks.amazonProductUrl(product.asin);
   cta.target = "_blank";
   cta.rel = "nofollow sponsored noopener";
-  cta.dataset.productId = product.id;
+  cta.dataset.productId = product.asin;
   cta.dataset.productTitle = product.title;
+  cta.dataset.linkLocation = "homepage";
   cta.textContent = "اعرفي السعر واطلبيه من أمازون 🛒";
 
   footer.appendChild(cta);
@@ -265,7 +266,8 @@ function attachOutboundTracking() {
       window.gtag("event", "amazon_outbound_click", {
         product_id: productId,
         product_name: productTitle,
-        link_url: targetUrl
+        link_url: targetUrl,
+        link_location: ctaLink.dataset.linkLocation || ""
       });
     }
   });

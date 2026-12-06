@@ -28,7 +28,7 @@ Open `index.html` in a browser. The product cards are rendered from the `PRODUCT
 ## Analytics
 
 - The Google tag container `GTM-5K375834` is loaded on every page by `google-tag.js`.
-- The GTM container must have a published Google tag connected to a GA4 Measurement ID for page visits to appear in Analytics. The site queues `amazon_outbound_click` events for homepage and catalogue product links; configure a matching custom-event trigger and GA4 Event tag in GTM to report them.
+- The GTM container must have a published Google tag connected to a GA4 Measurement ID for page visits to appear in Analytics. Homepage and catalogue product links queue `amazon_outbound_click` with the ASIN as `product_id`, plus `product_name`, `link_url`, and `link_location`; configure a matching custom-event trigger and GA4 Event tag in GTM to report them. Register `product_id` as an event-scoped custom dimension in GA4 to break click counts down by item.
 
 ## GitHub Pages
 
