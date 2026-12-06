@@ -255,7 +255,7 @@ function createCatalogCard(product) {
 
   const link = document.createElement("a");
   link.className = "catalog-card__cta";
-  link.href = `https://www.amazon.eg/-/en/dp/${product.asin}`;
+  link.href = window.LailaCareLinks.amazonProductUrl(product.asin);
   link.target = "_blank";
   link.rel = "nofollow sponsored noopener";
   link.textContent = "راجعي تفاصيل المنتج على أمازون";

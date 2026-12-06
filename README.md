@@ -8,15 +8,15 @@ Open `index.html` in a browser. The product cards are rendered from the `PRODUCT
 
 ## Product and guide content
 
-- Replace the placeholder `affiliateUrl` values in `app.js` with approved Amazon Associates links before launch.
+- Amazon product links on the homepage and catalogue are generated automatically from each ASIN using the `AMAZON_PARTNER_TAG` GitHub Actions repository variable; no per-product SiteStripe links are needed. The tag is public and is not an API credential. Tagged links do not earn commissions until the Associates account is approved.
 - Review product titles, ratings, review counts, images, and claims against the current product listings before publishing.
 - The homepage links to the guide index at `guides/index.html`; each guide is an independent static HTML page in `guides/`.
 - The guide articles are drafts. Review them and keep the source links and publication dates accurate.
 - The catalogue is at `catalog.html`; its `catalog.js` list contains products observed in the first 100 Facial Skin Care bestseller positions with ratings above 4. Rankings and ratings are a static snapshot, not live data.
-- Catalogue links currently open Amazon product pages directly. Replace them with approved Associates links when available; prices are intentionally omitted.
+- Homepage and catalogue product links use the same configured tracking ID; without it, they open untagged product pages. Prices are intentionally omitted.
 - Catalogue images are refreshed from the Amazon Creators API by the Pages workflow every 12 hours. Configure the GitHub Actions repository secrets `CREATORS_API_CLIENT_ID` and `CREATORS_API_CLIENT_SECRET`, plus the repository variable `AMAZON_PARTNER_TAG` for Amazon.eg. Without API credentials, the catalogue uses its original category illustrations.
 - The browser stops displaying image URLs after 23 hours and falls back to illustrations. GitHub scheduled runs can be delayed; check the Actions run status if photos disappear.
-- `affiliate-product-links.csv` lists every catalogue ASIN with its Amazon.eg product page URL for creating approved Associates links.
+- `affiliate-product-links.csv` is an optional ASIN reference list; the live catalogue links are tagged automatically.
 - The shared header links the landing page, catalogue, and guides. Its light/dark toggle is saved for future visits; original catalogue illustrations appear whenever fresh API photos are unavailable.
 
 ## Site identity and search metadata

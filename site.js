@@ -1,6 +1,23 @@
 const THEME_STORAGE_KEY = "laila-care-theme";
 const rootElement = document.documentElement;
 const savedTheme = window.localStorage.getItem(THEME_STORAGE_KEY);
+const amazonPartnerTag = window.LAILA_SITE_CONFIG?.amazonPartnerTag || "";
+
+window.LailaCareLinks = Object.freeze({
+  amazonProductUrl(asin) {
+    if (!/^[A-Z0-9]{10}$/.test(asin)) {
+      throw new Error("An Amazon product link requires a valid ASIN.");
+    }
+
+    const url = new URL(`https://www.amazon.eg/-/en/dp/${asin}`);
+    if (amazonPartnerTag && /^[A-Za-z0-9_-]+$/.test(amazonPartnerTag)) {
+      url.searchParams.set("tag", amazonPartnerTag);
+    } else if (amazonPartnerTag) {
+      console.error("[Laila Care] Invalid Amazon partner tag; product links will remain untagged.");
+    }
+    return url.href;
+  }
+});
 
 if (savedTheme === "dark") {
   rootElement.dataset.theme = "dark";

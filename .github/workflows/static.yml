@@ -41,6 +41,10 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Generate affiliate link configuration
+        env:
+          AMAZON_PARTNER_TAG: ${{ vars.AMAZON_PARTNER_TAG }}
+        run: node scripts/write-site-config.mjs
       - name: Refresh catalogue product images
         id: refresh-images
         env:

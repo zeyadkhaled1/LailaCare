@@ -3,10 +3,9 @@
  * ============================================================================
  * HOW TO UPDATE YOUR PRODUCTS & AFFILIATE LINKS:
  * 1. Find each product in the `PRODUCTS` array below.
- * 2. Open the reference Amazon.eg URL listed in the comment above each item
- *    using Amazon Associates SiteStripe to generate your short affiliate link.
- * 3. Replace `affiliateUrl: '#amazon-link-1'` with your real `https://amzn.to/...` link.
- * 4. To update an image, replace `imageUrl` with any direct product image URL.
+ * 2. Set the Amazon.eg `AMAZON_PARTNER_TAG` repository variable once; links are
+ *    generated automatically from each product's ASIN.
+ * 3. To update an image, replace `imageUrl` with an approved product image URL.
  *
  * TO LOCK IN YOUR CHOSEN COLOR PALETTE:
  * Edit `<html lang="ar" dir="rtl" data-theme="sage">` in index.html to:
@@ -33,6 +32,7 @@
 const PRODUCTS = [
   {
     id: "arencia-vitamin-c-serum",
+    asin: "B0FX418XT8",
     badge: "اختيار ليلى ✨",
     // Amazon.eg ref: https://www.amazon.eg/-/en/dp/B0FX418XT8 (Price check: ~625 EGP | 2K+ bought/mo)
     title: "سيروم فيتامين سي والنياسيناميد الكوري من Arencia (30 مل)",
@@ -43,11 +43,11 @@ const PRODUCTS = [
       "تركيبة كورية مركزة بفيتامين C والجلوتاثيون والنياسيناميد لتقليل البقع والتصبغات.",
       "يمنح البشرة نضارة وإشراقة زجاجية (Glass Skin) ويساعد على تنعيم الخطوط الرفيعة.",
       "قوام خفيف سريع الامتصاص بدون لزوجة، مناسب تحت المرطب وصن بلوك الصباح."
-    ],
-    affiliateUrl: "#amazon-link-1"
+    ]
   },
   {
     id: "celimax-retinal-booster",
+    asin: "B0DK4Y2YP3",
     badge: "الأكثر ثقة (+32 ألف تقييم) 🏆",
     // Amazon.eg ref: https://www.amazon.eg/-/en/dp/B0DK4Y2YP3 (Price check: ~399 EGP | 2K+ bought/mo)
     title: "سيروم الريتينال لشد البشرة وتنعيم المسام من celimax (15 مل)",
@@ -58,11 +58,11 @@ const PRODUCTS = [
       "غني بالريتينال (صورة متطورة وأقوى من الريتينول) لدعم تجديد خلايا البشرة ليلاً.",
       "يساعد على شد البشرة وتحسين مرونتها وتقليل مظهر المسام الواسعة والخطوط التعبيرية.",
       "موثوق عالمياً بأكثر من 32 ألف تقييم بمعدل 4.4 نجوم بين محبي العناية الكورية."
-    ],
-    affiliateUrl: "#amazon-link-2"
+    ]
   },
   {
     id: "vacation-cleansing-hydro-gel",
+    asin: "B0BXB2CNQ3",
     badge: "الأكثر طلباً (+5 آلاف شهرياً) 🔥",
     // Amazon.eg ref: https://www.amazon.eg/-/en/dp/B0BXB2CNQ3 (Price check: ~278 EGP | 5K+ bought/mo)
     title: "غسول هيدرو جيل مرطب ومنظف للوجه من Vacation (200 مل)",
@@ -73,11 +73,11 @@ const PRODUCTS = [
       "ينظف الوجه بعمق ولطف مع الحفاظ على نعومة وترطيب البشرة بدون جفاف أو شد.",
       "تركيبة هيدرو جيل خفيفة غير معطرة تناسب الروتين اليومي والبشرة المختلطة.",
       "يتصدر مبيعات غسول الوجه على أمازون مصر بأكثر من 5,000 عبوة مباعة شهرياً."
-    ],
-    affiliateUrl: "#amazon-link-3"
+    ]
   },
   {
     id: "starville-whitening-cleanser",
+    asin: "B0D5BPZGHS",
     badge: "حجم موفر 400 مل ✨",
     // Amazon.eg ref: https://www.amazon.eg/-/en/dp/B0D5BPZGHS (Price check: ~217 EGP | 4K+ bought/mo)
     title: "غسول التفتيح وتوحيد اللون اللطيف من Starville (400 مل)",
@@ -88,11 +88,11 @@ const PRODUCTS = [
       "ينقي المسام ويقشر خلايا الجلد الميتة بلطف ليساعد على توحيد لون البشرة وإشراقها.",
       "يحفظ توازن الرطوبة الطبيعي وآمن للاستخدام على الوجه والجسم والمناطق الحساسة.",
       "عبوة اقتصادية كبيرة (400 مل) تحقق مبيعات تتخطى 4,000 طلب شهرياً على أمازون."
-    ],
-    affiliateUrl: "#amazon-link-4"
+    ]
   },
   {
     id: "dermactive-acticlear-gel",
+    asin: "B0CJQ1Q1CN",
     badge: "اختيار ليلى للبشرة الدهنية 💧",
     // Amazon.eg ref: https://www.amazon.eg/-/en/dp/B0CJQ1Q1CN (Price check: ~159 EGP | 1K+ bought/mo)
     title: "غسول أكتي كلير للبشرة الدهنية والمعرضة للحبوب من Dermactive (200 مل)",
@@ -103,8 +103,7 @@ const PRODUCTS = [
       "خالٍ من الصابون ومتوازن الحموضة بتركيبة الساليسيليك أسيد والنياسيناميد.",
       "ينظم إفراز الدهون واللمعان ويساعد في تنقية المسام وتقليل ظهور الحبوب.",
       "مناسب للبشرة المختلطة والدهنية والحساسة مع أكثر من 1,000 عبوة شهرياً."
-    ],
-    affiliateUrl: "#amazon-link-5"
+    ]
   }
 ];
 
@@ -213,7 +212,7 @@ function createProductCard(product) {
 
   const cta = document.createElement("a");
   cta.className = "product-cta";
-  cta.href = product.affiliateUrl;
+  cta.href = window.LailaCareLinks.amazonProductUrl(product.asin);
   cta.target = "_blank";
   cta.rel = "nofollow sponsored noopener";
   cta.dataset.productId = product.id;
