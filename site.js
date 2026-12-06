@@ -9,8 +9,9 @@ window.LailaCareLinks = Object.freeze({
       throw new Error("An Amazon product link requires a valid ASIN.");
     }
 
-    const url = new URL(`https://www.amazon.eg/-/en/dp/${asin}`);
+    const url = new URL(`https://www.amazon.eg/dp/${asin}`);
     if (amazonPartnerTag && /^[A-Za-z0-9_-]+$/.test(amazonPartnerTag)) {
+      url.pathname += "/ref=nosim";
       url.searchParams.set("tag", amazonPartnerTag);
     } else if (amazonPartnerTag) {
       console.error("[Laila Care] Invalid Amazon partner tag; product links will remain untagged.");
