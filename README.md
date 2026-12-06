@@ -14,6 +14,7 @@ Open `index.html` in a browser. The product cards are rendered from the `PRODUCT
 - The guide articles are drafts. Review them and keep the source links and publication dates accurate.
 - The catalogue is at `catalog.html`; its `catalog.js` list contains products observed in the first 100 Facial Skin Care bestseller positions with ratings above 4. Rankings and ratings are a static snapshot, not live data.
 - Catalogue links currently open Amazon product pages directly. Replace them with approved Associates links when available; prices and product images are intentionally omitted.
+- The shared header links the landing page, catalogue, and guides. Its light/dark toggle is saved for future visits; catalogue artwork is original category illustration, not a photograph of the listed package.
 
 ## GitHub Pages
 

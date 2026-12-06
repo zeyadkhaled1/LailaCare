@@ -66,6 +66,7 @@ const CATALOG_PRODUCTS = [
   { rank: 86, title: "DERMACTIVE Acti-Repair Emollient Extreme (200 ml)", rating: 4.2, reviews: 93, asin: "B0D5WBYYFZ", category: "moisturizers" }
 ];
 
+const SVG_NAMESPACE = "http://www.w3.org/2000/svg";
 const catalogGrid = document.getElementById("catalog-grid");
 const searchInput = document.getElementById("catalog-search");
 const categoryFilter = document.getElementById("category-filter");
@@ -89,6 +90,78 @@ function populateCategoryFilter() {
   });
 }
 
+function addSvgElement(svg, name, attributes) {
+  const element = document.createElementNS(SVG_NAMESPACE, name);
+  Object.entries(attributes).forEach(([attribute, value]) => {
+    element.setAttribute(attribute, value);
+  });
+  svg.appendChild(element);
+  return element;
+}
+
+function createCatalogIllustration(product) {
+  const visual = document.createElement("div");
+  visual.className = `catalog-card__visual-wrap catalog-card__visual-wrap--${product.category}`;
+  visual.setAttribute("role", "img");
+  visual.setAttribute("aria-label", "رسم توضيحي لعبوة عناية بالبشرة، وليس صورة العبوة الأصلية");
+
+  const svg = document.createElementNS(SVG_NAMESPACE, "svg");
+  svg.setAttribute("class", "catalog-card__visual");
+  svg.setAttribute("viewBox", "0 0 320 210");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  addSvgElement(svg, "rect", { x: 0, y: 0, width: 320, height: 210, rx: 22, fill: "var(--illustration-bg)" });
+  addSvgElement(svg, "circle", { cx: 72, cy: 55, r: 36, fill: "var(--bg-surface)", opacity: 0.6 });
+  addSvgElement(svg, "circle", { cx: 255, cy: 151, r: 47, fill: "var(--editorial-accent-soft)", opacity: 0.8 });
+  addSvgElement(svg, "ellipse", { cx: 160, cy: 180, rx: 66, ry: 10, fill: "var(--text-primary)", opacity: 0.12 });
+
+  let labelBounds;
+  if (product.category === "moisturizers") {
+    addSvgElement(svg, "rect", { x: 105, y: 82, width: 110, height: 22, rx: 6, fill: "var(--illustration-accent)" });
+    addSvgElement(svg, "rect", { x: 112, y: 102, width: 96, height: 68, rx: 14, fill: "var(--bg-surface)", stroke: "var(--illustration-accent)", "stroke-width": 3 });
+    labelBounds = { x: 122, y: 123, width: 76, height: 27 };
+  } else if (product.category === "face-packs") {
+    addSvgElement(svg, "path", { d: "M119 38 Q160 30 201 38 L210 168 Q160 180 110 168 Z", fill: "var(--bg-surface)", stroke: "var(--illustration-accent)", "stroke-width": 3 });
+    addSvgElement(svg, "path", { d: "M124 48 Q160 41 196 48", fill: "none", stroke: "var(--illustration-accent)", "stroke-width": 3 });
+    labelBounds = { x: 128, y: 91, width: 64, height: 35 };
+  } else if (product.category === "treatments") {
+    addSvgElement(svg, "rect", { x: 132, y: 93, width: 56, height: 76, rx: 9, fill: "var(--bg-surface)", stroke: "var(--illustration-accent)", "stroke-width": 3 });
+    addSvgElement(svg, "rect", { x: 143, y: 73, width: 34, height: 22, rx: 4, fill: "var(--illustration-accent)" });
+    addSvgElement(svg, "rect", { x: 151, y: 45, width: 18, height: 29, rx: 7, fill: "var(--bg-surface)", stroke: "var(--illustration-accent)", "stroke-width": 3 });
+    addSvgElement(svg, "rect", { x: 153, y: 30, width: 14, height: 17, rx: 5, fill: "var(--illustration-accent)" });
+    labelBounds = { x: 138, y: 121, width: 44, height: 27 };
+  } else if (product.category === "bleaches" || product.category === "exfoliators") {
+    addSvgElement(svg, "path", { d: "M133 43 L187 43 L195 151 Q160 165 125 151 Z", fill: "var(--bg-surface)", stroke: "var(--illustration-accent)", "stroke-width": 3 });
+    addSvgElement(svg, "rect", { x: 148, y: 151, width: 24, height: 14, rx: 3, fill: "var(--illustration-accent)" });
+    labelBounds = { x: 136, y: 91, width: 48, height: 31 };
+  } else {
+    addSvgElement(svg, "rect", { x: 124, y: 62, width: 72, height: 108, rx: 15, fill: "var(--bg-surface)", stroke: "var(--illustration-accent)", "stroke-width": 3 });
+    addSvgElement(svg, "rect", { x: 143, y: 47, width: 34, height: 17, rx: 5, fill: "var(--illustration-accent)" });
+    addSvgElement(svg, "rect", { x: 149, y: 34, width: 22, height: 14, rx: 4, fill: "var(--bg-surface)", stroke: "var(--illustration-accent)", "stroke-width": 2 });
+    labelBounds = { x: 132, y: 104, width: 56, height: 30 };
+  }
+
+  addSvgElement(svg, "rect", { ...labelBounds, rx: 5, fill: "var(--illustration-bg)" });
+  const label = addSvgElement(svg, "text", {
+    x: labelBounds.x + labelBounds.width / 2,
+    y: labelBounds.y + labelBounds.height / 2 + 4,
+    "text-anchor": "middle",
+    fill: "var(--text-soft-accent)",
+    "font-family": "system-ui, sans-serif",
+    "font-size": 10,
+    "font-weight": 700,
+    "letter-spacing": 1
+  });
+  label.textContent = "CARE";
+
+  const note = document.createElement("span");
+  note.className = "catalog-card__visual-note";
+  note.setAttribute("aria-hidden", "true");
+  note.textContent = "رسم توضيحي";
+  visual.append(svg, note);
+  return visual;
+}
+
 function createCatalogCard(product) {
   const article = document.createElement("article");
   article.className = "catalog-card";
@@ -104,6 +177,8 @@ function createCatalogCard(product) {
   category.className = "catalog-card__category";
   category.textContent = getCategoryName(product.category);
   topLine.append(rank, category);
+
+  const illustration = createCatalogIllustration(product);
 
   const title = document.createElement("h3");
   title.className = "catalog-card__title";
@@ -123,7 +198,7 @@ function createCatalogCard(product) {
   link.rel = "nofollow sponsored noopener";
   link.textContent = "راجعي تفاصيل المنتج على أمازون";
 
-  article.append(topLine, title, rating, link);
+  article.append(topLine, illustration, title, rating, link);
   return article;
 }
 
