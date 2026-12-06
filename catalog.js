@@ -259,6 +259,8 @@ function createCatalogCard(product) {
   link.target = "_blank";
   link.rel = "nofollow sponsored noopener";
   link.textContent = "راجعي تفاصيل المنتج على أمازون";
+  link.dataset.productId = product.asin;
+  link.dataset.productTitle = product.title;
 
   article.append(topLine, visual, title, rating, link);
   return article;
@@ -296,6 +298,16 @@ categoryFilter.addEventListener("change", renderCatalog);
 ratingFilter.addEventListener("change", renderCatalog);
 sortFilter.addEventListener("change", renderCatalog);
 renderCatalog();
+catalogGrid.addEventListener("click", (event) => {
+  const ctaLink = event.target.closest("a.catalog-card__cta");
+  if (!ctaLink || typeof window.gtag !== "function") return;
+
+  window.gtag("event", "amazon_outbound_click", {
+    product_id: ctaLink.dataset.productId || "",
+    product_name: ctaLink.dataset.productTitle || "",
+    link_url: ctaLink.href
+  });
+});
 loadCatalogImages().catch((error) => {
   console.error("[Laila Care] Catalogue images could not be refreshed:", error);
 });

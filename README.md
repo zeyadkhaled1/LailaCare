@@ -25,6 +25,11 @@ Open `index.html` in a browser. The product cards are rendered from the `PRODUCT
 - Each page includes a canonical URL and social-sharing metadata; the homepage includes `WebSite` structured data.
 - `robots.txt` points crawlers to `sitemap.xml`. Add the sitemap URL to Google Search Console after the latest site changes are published.
 
+## Analytics
+
+- The Google tag container `GTM-5K375834` is loaded on every page by `google-tag.js`.
+- The GTM container must have a published Google tag connected to a GA4 Measurement ID for page visits to appear in Analytics. The site queues `amazon_outbound_click` events for homepage and catalogue product links; configure a matching custom-event trigger and GA4 Event tag in GTM to report them.
+
 ## GitHub Pages
 
 The workflow in `.github/workflows/static.yml` deploys the repository to GitHub Pages when changes are pushed to `main`. Enable GitHub Pages for the repository using GitHub Actions as the publishing source.
