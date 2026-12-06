@@ -8,7 +8,7 @@ Open `index.html` in a browser. The product cards are rendered from the `PRODUCT
 
 ## Product and guide content
 
-- Amazon product links on the homepage and catalogue are generated automatically from each ASIN using the `AMAZON_PARTNER_TAG` GitHub Actions repository variable; no per-product SiteStripe links are needed. The tag is public and is not an API credential. Tagged links do not earn commissions until the Associates account is approved.
+- Amazon product links on the homepage and catalogue are generated automatically from each ASIN using the `AMAZON_PARTNER_TAG` GitHub Actions repository variable; no per-product SiteStripe links are needed. They use Amazon.eg's documented simple-link format (`/dp/{ASIN}/ref=nosim?tag=YOURASSOCIATEID`). The tag is public and is not an API credential. Tagged links do not earn commissions until the Associates account is approved.
 - Review product titles, ratings, review counts, images, and claims against the current product listings before publishing.
 - The homepage links to the guide index at `guides/index.html`; each guide is an independent static HTML page in `guides/`.
 - The guide articles are drafts. Review them and keep the source links and publication dates accurate.
