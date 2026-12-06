@@ -1,1 +1,18 @@
-# LailaCare
+# Laila Care
+
+Static Arabic skincare curation site built with HTML, CSS, and vanilla JavaScript. No build step or package installation is required.
+
+## Local preview
+
+Open `index.html` in a browser. The product cards are rendered from the `PRODUCTS` array near the top of `app.js`.
+
+## Product and guide content
+
+- Replace the placeholder `affiliateUrl` values in `app.js` with approved Amazon Associates links before launch.
+- Review product titles, ratings, review counts, images, and claims against the current product listings before publishing.
+- The homepage links to the guide index at `guides/index.html`; each guide is an independent static HTML page in `guides/`.
+- The guide articles are drafts. Review them and keep the source links and publication dates accurate.
+
+## GitHub Pages
+
+The workflow in `.github/workflows/static.yml` deploys the repository to GitHub Pages when changes are pushed to `main`. Enable GitHub Pages for the repository using GitHub Actions as the publishing source.
