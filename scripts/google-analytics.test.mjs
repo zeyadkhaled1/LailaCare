@@ -14,14 +14,14 @@ function getHtmlFiles(directory) {
   });
 }
 
-test("all site pages load the shared Google tag exactly once", () => {
+test("all site pages load the shared Google Analytics tag exactly once", () => {
   const pages = getHtmlFiles(root);
   assert.equal(pages.length, 13);
 
   for (const page of pages) {
     const source = readFileSync(page, "utf8");
-    const relativeAsset = relative(dirname(page), join(root, "google-tag.js")).replaceAll("\\", "/");
-    assert.equal(source.split("google-tag.js").length - 1, 1, `${relative(page, root)} includes one tag loader`);
+    const relativeAsset = relative(dirname(page), join(root, "google-analytics.js")).replaceAll("\\", "/");
+    assert.equal(source.split("google-analytics.js").length - 1, 1, `${relative(page, root)} includes one tag loader`);
     assert.ok(
       source.includes(`<script defer src="${relativeAsset}"></script>`),
       `${relative(page, root)} loads the tag loader from the correct path`
@@ -29,11 +29,12 @@ test("all site pages load the shared Google tag exactly once", () => {
   }
 });
 
-test("Google tag bootstrap queues events and loads the configured GTM container", () => {
-  const source = readFileSync(join(root, "google-tag.js"), "utf8");
+test("GA4 bootstrap queues events and configures the measurement ID directly", () => {
+  const source = readFileSync(join(root, "google-analytics.js"), "utf8");
   assert.match(source, /window\.dataLayer = window\.dataLayer \|\| \[\]/);
   assert.match(source, /window\.gtag\("js", new Date\(\)\)/);
-  assert.match(source, /gtm\.js\?id=GTM-5K375834/);
+  assert.match(source, /window\.gtag\("config", "G-Q03MKLE6JC"\)/);
+  assert.match(source, /gtag\/js\?id=G-Q03MKLE6JC/);
 });
 
 test("homepage and catalogue send product clicks using the ASIN for aggregation", () => {
