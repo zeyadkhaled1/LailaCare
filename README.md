@@ -12,6 +12,8 @@ Open `index.html` in a browser. The product cards are rendered from the `PRODUCT
 - Review product titles, ratings, review counts, images, and claims against the current product listings before publishing.
 - The homepage links to the guide index at `guides/index.html`; each guide is an independent static HTML page in `guides/`.
 - The guide articles are drafts. Review them and keep the source links and publication dates accurate.
+- The catalogue is at `catalog.html`; its `catalog.js` list contains products observed in the first 100 Facial Skin Care bestseller positions with ratings above 4. Rankings and ratings are a static snapshot, not live data.
+- Catalogue links currently open Amazon product pages directly. Replace them with approved Associates links when available; prices and product images are intentionally omitted.
 
 ## GitHub Pages
 

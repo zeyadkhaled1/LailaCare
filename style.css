@@ -289,6 +289,22 @@
     transition: background-color 150ms ease-out, scale 150ms ease-out;
   }
 
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem 1rem;
+  }
+
+  .hero__secondary-link {
+    padding: 0.65rem 0.25rem;
+    color: var(--text-soft-accent);
+    font-weight: 700;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
   .hero__cta:hover {
     background-color: var(--hero-cta-bg-hover);
   }

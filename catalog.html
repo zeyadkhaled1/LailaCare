@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="sage">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دليل منتجات العناية بالوجه | Laila Care</title>
+  <meta name="description" content="تصفحي منتجات العناية بالوجه من قائمة الأكثر مبيعاً، مع تصنيفات وتقييمات تساعدك على المقارنة.">
+  <meta name="theme-color" content="#FAF8F6">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Tajawal:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="catalog.css">
+  <script defer src="catalog.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">انتقلي إلى المحتوى الرئيسي</a>
+
+  <header class="site-header catalog-header">
+    <div class="container site-header__inner">
+      <a class="brand catalog-brand" href="index.html">
+        <span class="brand__name" dir="auto">Laila Care ✨ | ليلى كير</span>
+        <span class="brand__badge">اختياراتك للعناية بالبشرة</span>
+      </a>
+      <nav class="catalog-nav" aria-label="التنقل الرئيسي">
+        <a href="index.html">الرئيسية</a>
+        <a href="guides/index.html">أدلة العناية</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="catalog-hero" aria-labelledby="catalog-title">
+      <div class="container catalog-hero__inner">
+        <p class="catalog-eyebrow">دليل ليلى · العناية ببشرة الوجه</p>
+        <h1 id="catalog-title">اختاري من المنتجات الأعلى مبيعاً</h1>
+        <p>
+          جمعنا المنتجات التي ظهرت ضمن أول 100 منتج في قائمة الأكثر مبيعاً للعناية بالوجه، واخترنا المنتجات ذات تقييم أعلى من 4 نجوم.
+          رتّبي النتائج حسب احتياجك، ثم راجعي التفاصيل الحالية على أمازون قبل الشراء.
+        </p>
+      </div>
+    </section>
+
+    <section class="catalog-section" aria-labelledby="catalog-results-heading">
+      <div class="container">
+        <div class="catalog-note">
+          <span aria-hidden="true">✦</span>
+          <p>
+            لقطة القائمة بتاريخ <time datetime="2026-12-06">6 ديسمبر 2026</time> وليست تحديثاً مباشراً؛ قد يتغير الترتيب والتقييم وعدد المراجعات.
+            <a href="https://www.amazon.eg/-/en/gp/bestsellers/beauty/21826077031/ref=zg_bs_pg_1_beauty?ie=UTF8&amp;pg=1" target="_blank" rel="noopener">راجعي قائمة الأكثر مبيعاً على أمازون</a>.
+            لا نعرض أسعاراً لأنها تتغير باستمرار.
+          </p>
+        </div>
+
+        <div class="catalog-toolbar" aria-label="تصفية وترتيب المنتجات">
+          <label class="catalog-field catalog-field--search">
+            <span>ابحثي عن منتج</span>
+            <input id="catalog-search" type="search" placeholder="مثال: غسول أو سيروم" autocomplete="off">
+          </label>
+          <label class="catalog-field">
+            <span>التصنيف</span>
+            <select id="category-filter">
+              <option value="all">كل التصنيفات</option>
+            </select>
+          </label>
+          <label class="catalog-field">
+            <span>أقل تقييم</span>
+            <select id="rating-filter">
+              <option value="4">أعلى من 4 نجوم</option>
+              <option value="4.3">4.3 نجوم فأعلى</option>
+              <option value="4.5">4.5 نجوم فأعلى</option>
+            </select>
+          </label>
+          <label class="catalog-field">
+            <span>الترتيب</span>
+            <select id="sort-filter">
+              <option value="rank">الأكثر مبيعاً أولاً</option>
+              <option value="rating">الأعلى تقييماً</option>
+              <option value="reviews">الأكثر تقييماً من المشترين</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="catalog-results-heading">
+          <h2 id="catalog-results-heading">منتجات مختارة</h2>
+          <p id="catalog-result-count" aria-live="polite"></p>
+        </div>
+        <div id="catalog-grid" class="catalog-grid"></div>
+        <p id="catalog-empty-state" class="catalog-empty-state" hidden>ما لقيناش منتجات مطابقة. جرّبي تغيير التصنيف أو البحث.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__copyright">© 2026 Laila Care - جميع الحقوق محفوظة</p>
+      <p class="site-footer__disclosure">
+        إخلاء مسؤولية: بصفتي مسوقاً بالعمولة لأمازون (Amazon Associate)، قد أحصل على عمولة بسيطة من عمليات الشراء المؤهلة التي تتم عبر الروابط الموجودة في هذه الصفحة، وذلك دون أي تكلفة إضافية عليكِ.
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
