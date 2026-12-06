@@ -74,6 +74,8 @@ const ratingFilter = document.getElementById("rating-filter");
 const sortFilter = document.getElementById("sort-filter");
 const resultCount = document.getElementById("catalog-result-count");
 const emptyState = document.getElementById("catalog-empty-state");
+const MAX_IMAGE_URL_AGE_MS = 23 * 60 * 60 * 1000;
+let catalogImages = {};
 
 function getCategoryName(categoryId) {
   return CATEGORIES.find((category) => category.id === categoryId)?.name || "";
@@ -162,6 +164,66 @@ function createCatalogIllustration(product) {
   return visual;
 }
 
+function createCatalogVisual(product) {
+  const imageUrl = catalogImages[product.asin];
+  if (!imageUrl) return createCatalogIllustration(product);
+
+  const visual = document.createElement("div");
+  visual.className = `catalog-card__visual-wrap catalog-card__visual-wrap--${product.category}`;
+
+  const image = document.createElement("img");
+  image.className = "catalog-card__image";
+  image.src = imageUrl;
+  image.alt = product.title;
+  image.width = 600;
+  image.height = 380;
+  image.loading = "lazy";
+  image.decoding = "async";
+  image.addEventListener("error", () => {
+    visual.replaceWith(createCatalogIllustration(product));
+  }, { once: true });
+
+  visual.appendChild(image);
+  return visual;
+}
+
+function isAmazonImageUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" &&
+      (url.hostname === "media-amazon.com" || url.hostname.endsWith(".media-amazon.com"));
+  } catch {
+    return false;
+  }
+}
+
+function getFreshCatalogImages(manifest) {
+  if (!manifest || typeof manifest.updatedAt !== "string" ||
+      !manifest.images || typeof manifest.images !== "object") {
+    return {};
+  }
+
+  const age = Date.now() - Date.parse(manifest.updatedAt);
+  if (!Number.isFinite(age) || age < 0 || age > MAX_IMAGE_URL_AGE_MS) return {};
+
+  return Object.fromEntries(
+    Object.entries(manifest.images).filter(([asin, url]) =>
+      /^[A-Z0-9]{10}$/.test(asin) && isAmazonImageUrl(url)
+    )
+  );
+}
+
+async function loadCatalogImages() {
+  const response = await fetch("catalog-images.json", { cache: "no-store" });
+  if (!response.ok) {
+    throw new Error(`Could not load catalogue images (${response.status}).`);
+  }
+
+  const manifest = await response.json();
+  catalogImages = getFreshCatalogImages(manifest);
+  if (Object.keys(catalogImages).length > 0) renderCatalog();
+}
+
 function createCatalogCard(product) {
   const article = document.createElement("article");
   article.className = "catalog-card";
@@ -178,7 +240,7 @@ function createCatalogCard(product) {
   category.textContent = getCategoryName(product.category);
   topLine.append(rank, category);
 
-  const illustration = createCatalogIllustration(product);
+  const visual = createCatalogVisual(product);
 
   const title = document.createElement("h3");
   title.className = "catalog-card__title";
@@ -198,7 +260,7 @@ function createCatalogCard(product) {
   link.rel = "nofollow sponsored noopener";
   link.textContent = "راجعي تفاصيل المنتج على أمازون";
 
-  article.append(topLine, illustration, title, rating, link);
+  article.append(topLine, visual, title, rating, link);
   return article;
 }
 
@@ -234,3 +296,6 @@ categoryFilter.addEventListener("change", renderCatalog);
 ratingFilter.addEventListener("change", renderCatalog);
 sortFilter.addEventListener("change", renderCatalog);
 renderCatalog();
+loadCatalogImages().catch((error) => {
+  console.error("[Laila Care] Catalogue images could not be refreshed:", error);
+});

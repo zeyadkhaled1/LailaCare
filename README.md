@@ -13,8 +13,17 @@ Open `index.html` in a browser. The product cards are rendered from the `PRODUCT
 - The homepage links to the guide index at `guides/index.html`; each guide is an independent static HTML page in `guides/`.
 - The guide articles are drafts. Review them and keep the source links and publication dates accurate.
 - The catalogue is at `catalog.html`; its `catalog.js` list contains products observed in the first 100 Facial Skin Care bestseller positions with ratings above 4. Rankings and ratings are a static snapshot, not live data.
-- Catalogue links currently open Amazon product pages directly. Replace them with approved Associates links when available; prices and product images are intentionally omitted.
-- The shared header links the landing page, catalogue, and guides. Its light/dark toggle is saved for future visits; catalogue artwork is original category illustration, not a photograph of the listed package.
+- Catalogue links currently open Amazon product pages directly. Replace them with approved Associates links when available; prices are intentionally omitted.
+- Catalogue images are refreshed from the Amazon Creators API by the Pages workflow every 12 hours. Configure the GitHub Actions repository secrets `CREATORS_API_CLIENT_ID` and `CREATORS_API_CLIENT_SECRET`, plus the repository variable `AMAZON_PARTNER_TAG` for Amazon.eg. Without API credentials, the catalogue uses its original category illustrations.
+- The browser stops displaying image URLs after 23 hours and falls back to illustrations. GitHub scheduled runs can be delayed; check the Actions run status if photos disappear.
+- `affiliate-product-links.csv` lists every catalogue ASIN with its Amazon.eg product page URL for creating approved Associates links.
+- The shared header links the landing page, catalogue, and guides. Its light/dark toggle is saved for future visits; original catalogue illustrations appear whenever fresh API photos are unavailable.
+
+## Site identity and search metadata
+
+- The supplied illustration is used for the browser favicon, mobile home-screen icon, and header brand mark.
+- Each page includes a canonical URL and social-sharing metadata; the homepage includes `WebSite` structured data.
+- `robots.txt` points crawlers to `sitemap.xml`. Add the sitemap URL to Google Search Console after the latest site changes are published.
 
 ## GitHub Pages
 

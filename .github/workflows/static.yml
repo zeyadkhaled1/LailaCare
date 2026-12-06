@@ -9,6 +9,10 @@ on:
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
+  # Refresh product image URLs twice daily; scheduled runs may be delayed by GitHub.
+  schedule:
+    - cron: "17 */12 * * *"
+
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
@@ -33,6 +37,17 @@ jobs:
         uses: actions/checkout@v4
       - name: Setup Pages
         uses: actions/configure-pages@v5
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Refresh catalogue product images
+        id: refresh-images
+        env:
+          CREATORS_API_CLIENT_ID: ${{ secrets.CREATORS_API_CLIENT_ID }}
+          CREATORS_API_CLIENT_SECRET: ${{ secrets.CREATORS_API_CLIENT_SECRET }}
+          AMAZON_PARTNER_TAG: ${{ vars.AMAZON_PARTNER_TAG }}
+        run: node scripts/refresh-catalog-images.mjs
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
@@ -41,3 +56,8 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+      - name: Report image refresh failure
+        if: steps.refresh-images.outputs.refresh_failed == 'true'
+        run: |
+          echo "::error::Catalogue image refresh failed. The site was deployed with illustrations instead."
+          exit 1

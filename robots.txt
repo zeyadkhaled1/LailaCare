@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zeyadkhaled1.github.io/LailaCare/sitemap.xml

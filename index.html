@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Laila Care ✨ | ليلى كير — دليل العناية بالبشرة</title>
   <meta name="description" content="دليل مبسط لاختيار منتجات العناية بالبشرة وروتين يومي عملي، مع ترشيحات ومعلومات تساعدك على المقارنة.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Laila Care | ليلى كير",
+    "url": "https://zeyadkhaled1.github.io/LailaCare/",
+    "inLanguage": "ar-EG",
+    "description": "دليل مبسط لاختيار منتجات العناية بالبشرة وروتين يومي عملي، مع ترشيحات ومعلومات تساعدك على المقارنة."
+  }
+  </script>
 
   <!-- Theme color for mobile browser UI -->
   <meta name="theme-color" content="#FAF8F6">
@@ -57,13 +67,32 @@
 
   <!-- Deferred client script: loads cleanly both on GitHub Pages and local file:// -->
   <script defer src="app.js"></script>
+
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://zeyadkhaled1.github.io/LailaCare/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_EG">
+  <meta property="og:site_name" content="Laila Care | ???? ???">
+  <meta property="og:title" content="Laila Care ✨ | ليلى كير — دليل العناية بالبشرة">
+  <meta property="og:description" content="دليل مبسط لاختيار منتجات العناية بالبشرة وروتين يومي عملي، مع ترشيحات ومعلومات تساعدك على المقارنة.">
+  <meta property="og:url" content="https://zeyadkhaled1.github.io/LailaCare/">
+  <meta property="og:image" content="https://zeyadkhaled1.github.io/LailaCare/assets/icon-512.png">
+  <meta property="og:image:alt" content="???? ???? ??? ??????? ???????">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Laila Care ✨ | ليلى كير — دليل العناية بالبشرة">
+  <meta name="twitter:description" content="دليل مبسط لاختيار منتجات العناية بالبشرة وروتين يومي عملي، مع ترشيحات ومعلومات تساعدك على المقارنة.">
+  <meta name="twitter:image" content="https://zeyadkhaled1.github.io/LailaCare/assets/icon-512.png">
 </head>
 <body>
   <a href="#main-content" class="skip-link">انتقلي إلى المحتوى الرئيسي</a>
 
   <header class="site-header">
     <div class="container site-header__inner">
-      <a class="brand site-brand" href="index.html">
+      <a class="brand site-brand" href="index.html"><img class="brand__icon" src="assets/icon-192.png" alt="" width="48" height="48" decoding="async">
         <span class="brand__name" dir="auto">Laila Care ✨ | ليلى كير</span>
         <span class="brand__badge">اختياراتك الموثوقة للعناية بالبشرة</span>
       </a>
@@ -96,11 +125,32 @@
         <p class="hero__subtitle">
           بدل الحيرة بين مئات الاختيارات، هتلاقي هنا ترشيحات وأدلة بسيطة تساعدك تفهمي روتين العناية وتقارني بين المنتجات.
         </p>
-        <div class="hero__actions">
-          <a href="catalog.html" class="hero__cta">تصفّحي دليل المنتجات ←</a>
-          <a href="#products" class="hero__secondary-link">شوفي اختيارات ليلى</a>
-          <a href="guides/index.html" class="hero__secondary-link">اقرئي أدلة العناية</a>
-        </div>
+        <nav class="hero__actions" aria-label="استكشفي ليلى كير">
+          <a href="catalog.html" class="hero__nav-card hero__nav-card--featured">
+            <span class="hero__nav-index" aria-hidden="true">١</span>
+            <span class="hero__nav-copy">
+              <span class="hero__nav-title">تصفّحي دليل المنتجات</span>
+              <span class="hero__nav-description">اختاري حسب الفئة والتقييم</span>
+            </span>
+            <span class="hero__nav-arrow" aria-hidden="true">←</span>
+          </a>
+          <a href="#products" class="hero__nav-card">
+            <span class="hero__nav-index" aria-hidden="true">٢</span>
+            <span class="hero__nav-copy">
+              <span class="hero__nav-title">شوفي اختيارات ليلى</span>
+              <span class="hero__nav-description">ترشيحات مختارة بعناية</span>
+            </span>
+            <span class="hero__nav-arrow" aria-hidden="true">←</span>
+          </a>
+          <a href="guides/index.html" class="hero__nav-card">
+            <span class="hero__nav-index" aria-hidden="true">٣</span>
+            <span class="hero__nav-copy">
+              <span class="hero__nav-title">اقرئي أدلة العناية</span>
+              <span class="hero__nav-description">معلومات بسيطة لروتينك اليومي</span>
+            </span>
+            <span class="hero__nav-arrow" aria-hidden="true">←</span>
+          </a>
+        </nav>
       </div>
     </section>
 
