@@ -16,7 +16,7 @@ function getHtmlFiles(directory) {
 
 test("all site pages load the shared Google Analytics tag exactly once", () => {
   const pages = getHtmlFiles(root);
-  assert.equal(pages.length, 13);
+  assert.equal(pages.length, 14);
 
   for (const page of pages) {
     const source = readFileSync(page, "utf8");
@@ -27,6 +27,16 @@ test("all site pages load the shared Google Analytics tag exactly once", () => {
       `${relative(page, root)} loads the tag loader from the correct path`
     );
   }
+});
+
+test("Dear Hydration landing page tracks Amazon and Telegram clicks", () => {
+  const pageSource = readFileSync(join(root, "dear-hydration-gel.html"), "utf8");
+  const trackingSource = readFileSync(join(root, "dear-hydration-gel.js"), "utf8");
+
+  assert.match(pageSource, /B0DVCJSHQT/);
+  assert.match(pageSource, /https:\/\/t\.me\/LailaCare/);
+  assert.match(trackingSource, /amazon_outbound_click/);
+  assert.match(trackingSource, /telegram_join_click/);
 });
 
 test("GA4 bootstrap queues events and configures the measurement ID directly", () => {

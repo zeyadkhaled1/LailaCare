@@ -213,6 +213,12 @@
   color: var(--text-primary);
 }
 
+.catalog-card__details {
+  color: var(--text-soft-accent);
+  font-weight: 700;
+  text-underline-offset: 0.2em;
+}
+
 .catalog-card__cta {
   display: flex;
   align-items: center;

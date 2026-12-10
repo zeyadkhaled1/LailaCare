@@ -253,6 +253,16 @@ function createCatalogCard(product) {
   score.textContent = `★ ${product.rating.toFixed(1)}`;
   rating.append(score, document.createTextNode(` · ${product.reviews.toLocaleString("ar-EG")} تقييم على أمازون`));
 
+  if (product.asin === "B0DVCJSHQT") {
+    const detailsLink = document.createElement("a");
+    detailsLink.className = "catalog-card__details";
+    detailsLink.href = "dear-hydration-gel.html";
+    detailsLink.textContent = "اقرئي تفاصيل المنتج على ليلى كير";
+    article.append(topLine, visual, title, rating, detailsLink);
+  } else {
+    article.append(topLine, visual, title, rating);
+  }
+
   const link = document.createElement("a");
   link.className = "catalog-card__cta";
   link.href = window.LailaCareLinks.amazonProductUrl(product.asin);
@@ -263,7 +273,7 @@ function createCatalogCard(product) {
   link.dataset.productTitle = product.title;
   link.dataset.linkLocation = "catalog";
 
-  article.append(topLine, visual, title, rating, link);
+  article.appendChild(link);
   return article;
 }
 
